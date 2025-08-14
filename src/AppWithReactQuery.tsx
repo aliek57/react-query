@@ -26,7 +26,9 @@ function App() {
   const { data, isError, isLoading } = useQuery({
     queryKey: ["users", currentUserId],
     queryFn: () => getUser(currentUserId),
-  });
+    staleTime: 1000 * 60 * 2, // 2 minutes
+  }
+);
 
   if(isError) {
     return <p>Something went wrong</p>
